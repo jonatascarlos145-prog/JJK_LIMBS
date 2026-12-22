@@ -8,9 +8,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Restore rewritten limb source
+      - name: Repair and restore rewritten source
         run: |
-          cat source_bundle_*.b64 | base64 -d | tar -xz
+          python3 - <<'PY'
+          from pathlib import Path
+          source = Path("source_bundle_3.b64")
+          data = source.read_text()
+          patch = Path("source_bundle_3_patch.b64").read_text()
+          assert len(data) == 7000 and len(patch) == 100
+          source.write_text(data[:5700] + patch + data[5800:])
+          PY
+          cat source_bundle_1.b64 source_bundle_2.b64 source_bundle_3.b64 source_bundle_4.b64 | base64 -d | tar -xz
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
