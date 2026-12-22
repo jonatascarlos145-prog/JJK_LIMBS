@@ -1,0 +1,1 @@
+The workflow applies the three Java compiler fixes before running Gradle.
