@@ -13,6 +13,15 @@ jobs:
           cat source_bundle_1_2_1_part1.b64 source_bundle_1_2_1_part2.b64 source_bundle_1_2_1_part3.b64 source_bundle_1_2_1_part4.b64 source_bundle_1_2_1_part5.b64 | base64 -d > /tmp/jjk-limbs-1.2.1.tar.gz
           test "$(sha256sum /tmp/jjk-limbs-1.2.1.tar.gz | cut -d' ' -f1)" = "5646b2ff98f9ba8fe28164abe1c3fb3f38f4ef17d57101a017c89bfeec5f5aca"
           tar -xzf /tmp/jjk-limbs-1.2.1.tar.gz -C .
+      - name: Export restored source for reconstruction review
+        uses: actions/upload-artifact@v4
+        with:
+          name: JJK-Limbs-source-review
+          path: |
+            build.gradle
+            settings.gradle
+            src/
+            README.md
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
