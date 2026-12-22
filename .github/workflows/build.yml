@@ -8,6 +8,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Restore rewritten limb source
+        run: |
+          cat source_bundle_*.b64 | base64 -d | tar -xz
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
