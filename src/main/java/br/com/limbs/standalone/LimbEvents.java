@@ -5,7 +5,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public class LimbEvents {
@@ -43,7 +43,7 @@ public class LimbEvents {
         if (LimbsConfig.BLEEDING.get() && wear > 0.08f) d.putBoolean("bleeding", true);
     }
     @SubscribeEvent
-    public void onTick(TickEvent.LivingTickEvent event) {
+    public void onTick(LivingEvent.LivingTickEvent event) {
         LivingEntity e = event.getEntity();
         if (e.level().isClientSide || e.tickCount % 20 != 0) return;
         CompoundTag d = data(e);
