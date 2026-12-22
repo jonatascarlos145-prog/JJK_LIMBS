@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="jjk_limbs"
+version="${version}"
+displayName="JJK Limbs"
+description='''Standalone limb damage mechanics addon for Jujutsu Craft 51.'''
+[[dependencies.jjk_limbs]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.jjk_limbs]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.jjk_limbs]]
+modId="jujutsucraft"
+mandatory=true
+versionRange="[51,52)"
+ordering="AFTER"
+side="BOTH"
