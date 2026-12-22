@@ -7,6 +7,7 @@ import net.minecraftforge.common.MinecraftForge;
 public class LimbsStandalone {
     public static final String MODID = "jjk_limbs";
     public LimbsStandalone() {
+        LimbsConfig.register();
         MinecraftForge.EVENT_BUS.register(new LimbEvents());
     }
 }
