@@ -24,10 +24,9 @@ jobs:
           for field in ["headCapacity", "heartCapacity", "bodyCapacity", "armCapacity", "legCapacity",
                         "headBleeding", "heartBleeding", "bodyBleeding", "armBleeding", "legBleeding"]:
               s = s.replace(f"config.{field}.get();", f"config.{field}.get().floatValue();")
-          s = s.replace('''        var key = ForgeRegistries.DAMAGE_TYPES.getKey(source.type());
-                if (key == null) return false;
-                String id = key.toString().toLowerCase();''',
-                        '''        String id = source.getMsgId().toLowerCase();''')
+          s = s.replace("var key = ForgeRegistries.DAMAGE_TYPES.getKey(source.type());",
+                        "String id = source.getMsgId().toLowerCase();")
+          s = s.replace("        if (key == null) return false;\\n        String id = key.toString().toLowerCase();\\n", "")
           s = s.replace("import net.minecraftforge.registries.ForgeRegistries;\n", "")
           p.write_text(s)
           PY
