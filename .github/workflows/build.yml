@@ -26,7 +26,8 @@ jobs:
               s = s.replace(f"config.{field}.get();", f"config.{field}.get().floatValue();")
           s = s.replace("var key = ForgeRegistries.DAMAGE_TYPES.getKey(source.type());",
                         "String id = source.getMsgId().toLowerCase();")
-          s = "\\n".join(line for line in s.splitlines() if "if (key == null)" not in line and "String id = key.toString()" not in line) + "\\n"
+          lines = s.splitlines()
+          s = chr(10).join(line for line in lines if "if (key == null)" not in line and "String id = key.toString()" not in line) + chr(10)
           s = s.replace("import net.minecraftforge.registries.ForgeRegistries;\n", "")
           p.write_text(s)
           PY
